@@ -1,0 +1,39 @@
+create database LibraryManagement;
+
+CREATE TABLE Users (
+    UserID INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) UNIQUE NOT NULL,
+    MemberSince DATE DEFAULT GETDATE()
+);
+
+CREATE TABLE Books (
+    BookID INT IDENTITY(1,1) PRIMARY KEY,
+    Title NVARCHAR(200) NOT NULL,
+    Author NVARCHAR(100) NOT NULL,
+    Genre NVARCHAR(50),
+    PublishedYear INT CHECK (PublishedYear >= 1450 AND PublishedYear <= YEAR(GETDATE()))
+);
+
+CREATE TABLE BorrowRecords (
+    RecordID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT FOREIGN KEY REFERENCES Users(UserID),
+    BookID INT FOREIGN KEY REFERENCES Books(BookID),
+    BorrowDate DATE NOT NULL DEFAULT GETDATE(),
+    ReturnDate DATE NULL  -- NULL means not returned yet
+);
+
+CREATE TABLE BookRatings (
+    RatingID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT FOREIGN KEY REFERENCES Users(UserID),
+    BookID INT FOREIGN KEY REFERENCES Books(BookID),
+    Rating TINYINT CHECK (Rating BETWEEN 1 AND 5),
+    RatingDate DATE NOT NULL DEFAULT GETDATE()
+);
+
+CREATE TABLE ReturnLogs (
+    LogID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+    BookID INT NOT NULL,
+    ReturnedAt DATE NOT NULL
+);
