@@ -35,6 +35,7 @@ Designed to demonstrate *intermediate to advanced SQL skills* for interviews and
 ---
 
 ## 🗺️ ER Diagram
+![Untitled](https://github.com/user-attachments/assets/41421938-d916-493c-b58c-7dd4abe87ef7)
 
 
 ## Advanced Queries
